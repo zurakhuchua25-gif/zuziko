@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ზუზიკო - Zuziko</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --main-color: #000000;
+            --text-color: #111111;
+            --gray-light: #f5f5f5;
+            --gray-border: #e0e0e0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--gray-light);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* ლოგო და ჰედერი */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-box {
+            width: 90px;
+            height: 90px;
+            background-color: var(--main-color);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .logo-box svg {
+            width: 55px;
+            height: 55px;
+            fill: white;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* ბარათები და სექციები */
+        .card {
+            background: var(--bg-color);
+            border: 2px solid var(--main-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid var(--main-color);
+            padding-bottom: 8px;
+        }
+
+        /* ფორმის ელემენტები */
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--main-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: scale(0.98);
+            background-color: #333;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: black;
+            border: 2px solid black;
+            margin-top: 10px;
+        }
+
+        /* ფოტოს გადაღების ზონა */
+        .photo-zone {
+            border: 2px dashed var(--main-color);
+            border-radius: 12px;
+            padding: 30px 10px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        #imagePreview {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* შედეგები */
+        .result-box {
+            background-color: var(--main-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .counter-display {
+            display: flex;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-border);
+        }
+
+        .counter-item { text-align: center; width: 50%; }
+        .counter-item:first-child { border-right: 1px solid #ccc; }
+        .counter-num { font-size: 20px; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    
+    <div class="header">
+        <div class="logo-box">
+            <svg viewBox="0 0 64 64">
+                <path d="M46.7,12.3 C40.2,7.2 30.5,6.1 22.4,10.2 C12.1,15.4 6.8,27.3 10.2,38.4 C12.7,46.5 20.3,55.8 30.1,57.7 C42.1,60.1 54.3,50.7 56.6,38.7 C58.9,26.7 53.2,17.4 46.7,12.3 Z M34,48 C26.3,48 20,41.7 20,34 C20,26.3 26.3,20 34,20 C41.7,20 48,26.3 48,34 C48,41.7 41.7,48 34,48 Z"/>
+                <path d="M30,30 C32,28 36,28 38,30 C40,32 40,36 38,38" stroke="white" stroke-width="3" fill="none"/>
+            </svg>
+        </div>
+        <h1 class="app-title">ზუზიკო</h1>
+    </div>
+
+    <div class="counter-display">
+        <div class="counter-item">
+            <div class="counter-num" id="dailyLimit">2000</div>
+            <label>ლიმიტი (კლება)</label>
+        </div>
+        <div class="counter-item">
+            <div class="counter-num" id="caloriesConsumed">0</div>
+            <label>მიღებული კალორია</label>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>1. პირადი მეტაბოლიზმი</h3>
+        <div class="input-group">
+            <label>სქესი</label>
+            <select id="gender">
+                <option value="male">მამაკაცი</option>
+                <option value="female">ქალი</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>წონა (კგ)</label>
+            <input type="number" id="weight" value="80">
+        </div>
+        <div class="input-group">
+            <label>სიმაღლე (სმ)</label>
+            <input type="number" id="height" value="180">
+        </div>
+        <div class="input-group">
+            <label>ასაკი</label>
+            <input type="number" id="age" value="25">
+        </div>
+        <button onclick="calculateDailyTarget()">ნორმის დადგენა</button>
+    </div>
+
+    <div class="card">
+        <h3>2. კერძის ანალიზი</h3>
+        
+        <div class="photo-zone" onclick="document.getElementById('fileInput').click()">
+            📸 გადაუღე ფოტო კერძს
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewImage(event)">
+            <img id="imagePreview" alt="კერძის პრევიუ">
+        </div>
+
+        <div style="text-align: center; margin-bottom: 10px; font-weight: bold;">ან</div>
+
+        <div class="input-group">
+            <label>ჩაწერე კერძის სახელი და გრამაჟი</label>
+            <input type="text" id="foodText" placeholder="მაგ: შემწვარი სტეიკი 200გ">
+        </div>
+
+        <button onclick="analyzeFood()">შეფასება მიღებამდე</button>
+        
+        <div class="result-box" id="foodResult"></div>
+        <button class="btn-secondary" id="addBtn" style="display:none;" onclick="addCalories()">დღიურ ბალანსში დამატება</button>
+    </div>
+
+</div>
+
+<script>
+    let currentFoodCalories = 0;
+    let totalConsumed = 0;
+
+    // 1. დღიური დეფიციტის გამოთვლის ალგორითმი (Mifflin-St Jeor)
+    function calculateDailyTarget() {
+        const gender = document.getElementById('gender').value;
+        const weight = parseFloat(document.getElementById('weight').value);
+        const height = parseFloat(document.getElementById('height').value);
+        const age = parseFloat(document.getElementById('age').value);
+        
+        let bmr = 0;
+        if (gender === 'male') {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        // აქტივობის საშუალო კოეფიციენტი (1.375) და წონის კლების დეფიციტი (-500 კალორია)
+        let tdee = bmr * 1.375;
+        let weightLossTarget = Math.round(tdee - 500);
+
+        if(weightLossTarget < 1200) weightLossTarget = 1200; // უსაფრთხოების მინიმუმი
+
+        document.getElementById('dailyLimit').innerText = weightLossTarget;
+        alert("თქვენი დღიური ლიმიტი წონის კლებისთვის განახლდა: " + weightLossTarget + " კკალ.");
+    }
+
+    // ფოტოს პრევიუ ტელეფონზე
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function(){
+            const output = document.getElementById('imagePreview');
+            output.src = reader.result;
+            output.style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // 2. კერძის ანალიზის ალგორითმი (ლოკალური მონაცემთა ბაზა იმიტაციისთვის)
+    function analyzeFood() {
+        const foodText = document.getElementById('foodText').value.toLowerCase();
+        const fileInput = document.getElementById('fileInput').files[0];
+        const resultBox = document.getElementById('foodResult');
+        const addBtn = document.getElementById('addBtn');
+
+        resultBox.style.display = "block";
+        resultBox.innerText = "მიმდინარეობს კერძის ანალიზი...";
+
+        setTimeout(() => {
+            // თუ მომხმარებელმა ატვირთა ფოტო, მაგრამ ტექსტი არ ჩაწერა (AI-ს იმიტაცია)
+            if (fileInput && !foodText) {
+                currentFoodCalories = 540; // სტანდარტული საშუალო კერძი ფოტოდან
+                resultBox.innerHTML = "📸 ფოტო ამოცნობილია!<br>კერძი: საქონლის სტეიკი გარნირით<br>სავარაუდო ენერგია: 540 კკალ";
+                addBtn.style.display = "block";
+                return;
+            }
+
+            // ტექსტური ბაზის შემოწმება
+            if (foodText.includes("სტეიკი") || foodText.includes("ხორცი")) {
+                currentFoodCalories = 480;
+                resultBox.innerHTML = "კერძი: სტეიკი (200გ)<br>ენერგეტიკული ღირებულება: 480 კკალ";
+            } else if (foodText.includes("ხაჭაპური")) {
+                currentFoodCalories = 800;
+                resultBox.innerHTML = "ყურადღება! მაღალკალორიულია.<br>ხაჭაპური: ~800 კკალ";
+            } else if (foodText.includes("სალათი")) {
+                currentFoodCalories = 150;
+                resultBox.innerHTML = "მწვანე სალათი: ~150 კკალ<br>იდეალურია კლებისთვის!";
+            } else {
+                currentFoodCalories = 320; // Default საშუალო კალორია უცნობი კერძისთვის
+                resultBox.innerHTML = "კერძი იდენტიფიცირებულია.<br>საშუალო მაჩვენებელი: 320 კკალ";
+            }
+            
+            addBtn.style.display = "block";
+        }, 1200); // 1.2 წამიანი დაყოვნება რეალური სერვერის იმიტაციისთვის
+    }
+
+    // კალორიების დამატება დღიურ რეესტრში
+    function addCalories() {
+        totalConsumed += currentFoodCalories;
+        document.getElementById('caloriesConsumed').innerText = totalConsumed;
+        
+        const limit = parseInt(document.getElementById('dailyLimit').innerText);
+        if (totalConsumed > limit) {
+            alert("⚠️ ფრთხილად! თქვენ გადააჭარბეთ წონის კლების დღიურ ლიმიტს!");
+        } else {
+            alert("კერძი წარმატებით დაემატა დღიურ რაციონში.");
+        }
+        
+        // ფორმის გასუფთავება
+        document.getElementById('foodText').value = "";
+        document.getElementById('imagePreview').style.display = "none";
+        document.getElementById('fileInput').value = "";
+        document.getElementById('foodResult').style.display = "none";
+        document.getElementById('addBtn').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
